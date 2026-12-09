@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171919-1BFA-CerecedaThreeQubitCabelloMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the maximum of $C=P-Q$ over all unit pure three-qubit states and local projective observables satisfying the conditions below equal to $\\frac{9}{64}$, attained by the maximally entangled Greenberger–Horne–Zeilinger (GHZ) state\n$$\n|\\psi_{\\mathrm{GHZ}}\\rangle=\\frac{|v_1v_2v_3\\rangle+|w_1w_2w_3\\rangle}{\\sqrt{2}},\n$$\nwhere $(|v_k\\rangle,|w_k\\rangle)$ is an orthonormal basis of qubit $k$ for each $k$? The conjecture asserts both the universal bound $C\\le \\frac{9}{64}$ and the existence of local projective observables giving equality on a state of this form.",
+          "title": "Cereceda’s conjecture on the maximum violation in Cabello’s three-qubit nonlocality argument",
+          "value": "The conjecture asks whether the violation attained by the maximally entangled GHZ state remains optimal when the state and local observables vary over the full three-qubit experiment."
+        },
+        "zh": {
+          "statement": "在满足下列条件的所有三量子比特单位纯态与局部投影观测量中，$C=P-Q$ 的最大值是否为 $\\frac{9}{64}$，并由最大纠缠的 Greenberger–Horne–Zeilinger（GHZ）态\n$$\n|\\psi_{\\mathrm{GHZ}}\\rangle=\\frac{|v_1v_2v_3\\rangle+|w_1w_2w_3\\rangle}{\\sqrt{2}}\n$$\n达到？这里每个 $(|v_k\\rangle,|w_k\\rangle)$ 都是第 $k$ 个量子比特的正交归一基。猜想断言所有符合条件的选择都满足 $C\\le \\frac{9}{64}$，且存在局部投影观测量使上述形式的 GHZ 态达到等号。",
+          "title": "Cereceda 关于三量子比特 Cabello 非定域性论证最大违背量的猜想",
+          "value": "这个猜想询问，在允许任意三量子比特纯态和任意局部投影测量时，最大纠缠 GHZ 态达到的违背量是否仍为最优。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cereceda"
+        ],
+        "locator": "arXiv:1609.04763v2. Section 2, p. 6, final paragraph after Eq. (15), beginning “Motivated by this fact, we conjecture that”. The projective observables and Eqs. (2)–(6) are on p. 3. Section 4, p. 10, first paragraph restates the conjecture for entangled states under arbitrary local projective measurements.",
+        "path": "README.md",
+        "prior_credit": "Cereceda posed the conjecture and gave GHZ parameters yielding 9/64 in Section 2, p. 4, comment 1 after Eq. (13). At TrureTuring revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, D5.S3.Quantum.Entanglement.ThreeQubitCabelloRefutation.result refutes the universal upper bound using a genuinely entangled unit pure state with C = 3209679/22562500.",
+        "revision": "4fee94f96023bd14fcdc970310e0870b00db037c",
+        "sha256": "e14932eb4f1f22558c34f143815372ff6d9fb9bbe5d7a9899f9c6743d0069e65"
+      },
+      "state": "preparing",
+      "target_digest": "53d5eb69bcf30fb5dfaf1a6c719617f367a0b52e0a3a1e9ef77dad32ef0c4ba0"
+    }
+  }
 }
