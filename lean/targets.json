@@ -24,6 +24,30 @@
           "value": "这个猜想询问，在允许任意三量子比特纯态和任意局部投影测量时，最大纠缠 GHZ 态达到的违背量是否仍为最优。"
         }
       },
+      "review": {
+        "boundary_cases": "Q strictly positive excludes the Hardy case Q = 0. The proposed bound is positive, so settings with C at most zero satisfy it and all settings attaining or exceeding 9/64 satisfy C > 0.",
+        "correspondence": {
+          "conclusion": "The target asserts a universal bound of 9/64 on the score and existence of admissible settings attaining equality on a maximally entangled GHZ state in local bases.",
+          "correspondence": "The first conjunct quantifies over the experiments described by the frozen assumptions. The second chooses local bases, builds the state in Eq. (1) at t = 1 and imposes admissibility and exact equality.",
+          "definitions": "The coefficient arrays encode the three-qubit state and ordered spectral bases. The joint Born probabilities define P and Q from Eqs. (2) and (6) and the real score is P minus Q.",
+          "hypotheses": "The state is a unit pure state, each site has two ordered orthonormal eigenbases, the three joint events of Eqs. (3)–(5) vanish, and Q is strictly positive.",
+          "reviewer": "site-review-dPp1V92a5qYqTO7pgr3H8UNqtjfl7P0234pPNxmUr6U",
+          "scope": "The frozen target follows the pure-state three-qubit projective setting of Section 2. It covers all unit pure states and the entangled states highlighted on p. 10. Section 3 treats a separate optimization over no-signaling distributions.",
+          "source_statement": "Cereceda, arXiv:1609.04763v2, Section 2, p. 6 after Eq. (15), asks whether 9/64 is the all-state maximum for the experiment with Q > 0, attained on a maximally entangled GHZ state. Section 4, p. 10 restates the entangled-state optimality claim."
+        },
+        "dependencies": "Target.lean imports Mathlib for finite sums, complex squared norms and the square root. The proposed Solution.lean separately cites the TrureTuring theorem at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "A state is indexed by three binary coordinates with complex entries. An ordered pair of normalized orthogonal vectors in the complex qubit space represents each dichotomic projective setting on any of the three sites.",
+        "evidence": {
+          "audit_sha256": "db7af4181a20f53d3d2367b96a98bc5bbb9e8091fe47389c16ceae0e9183a7f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "474f68ad9bf0678345eb320dd5111bd43728111f0017b4ab8dd860168e0dd867"
+        },
+        "nonvacuity": "The p. 4 experiment after Eq. (13) supplies admissible GHZ settings with Q = 1/64 and C = 9/64. The fixed upstream counterexample supplies admissible settings with a larger score.",
+        "preparer": "site-publication-4fee94f96023bd14fcdc970310e0870b00db037c",
+        "reviewer": "site-review-dPp1V92a5qYqTO7pgr3H8UNqtjfl7P0234pPNxmUr6U",
+        "source_sha256": "e14932eb4f1f22558c34f143815372ff6d9fb9bbe5d7a9899f9c6743d0069e65",
+        "target_digest": "53d5eb69bcf30fb5dfaf1a6c719617f367a0b52e0a3a1e9ef77dad32ef0c4ba0"
+      },
       "source": {
         "authors": [
           "José Luis Cereceda"
@@ -34,7 +58,7 @@
         "revision": "4fee94f96023bd14fcdc970310e0870b00db037c",
         "sha256": "e14932eb4f1f22558c34f143815372ff6d9fb9bbe5d7a9899f9c6743d0069e65"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "53d5eb69bcf30fb5dfaf1a6c719617f367a0b52e0a3a1e9ef77dad32ef0c4ba0"
     }
   }
