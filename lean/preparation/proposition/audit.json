@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero array is excluded by the unit norm. Unit product states and unit entangled states both belong to the state domain before imposing the probability constraints.",
+      "clause": "unit-pure-three-qubit-state",
+      "conclusion": "The normalization is the first conjunct of admissible and applies to both the universally quantified state and the GHZ witness.",
+      "definitions": "The array is the coefficient representation in a product basis of the tensor product of three copies of the two-dimensional complex space.",
+      "dependencies": "The encoding uses Mathlib complex numbers, finite sums over Fin 2 and the product-basis description of the three-qubit Hilbert space.",
+      "hypotheses": "The triple sum of Complex.normSq over every coefficient equals one, which is exactly the unit-vector condition in the source.",
+      "nonvacuity": "The GHZ state formed from local orthonormal bases is unit, and the source gives an admissible instance after Eq. (13).",
+      "quantifiers": "The upper-bound conjunct takes every complex array of three binary indices. The state in the attainment conjunct is given by ghzState.",
+      "scope_and_credit": "The pure-state reading uses Eq. (1) and the three-qubit experiment in Section 2. The conjecture after Eq. (15) varies the state across the full unit pure-state domain, and the conclusion on p. 10 highlights entangled states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The basis representation includes coincident choices of U and D when the other hypotheses allow them. It includes the polar eigenvectors directly via their coordinates.",
+      "clause": "dichotomic-projective-observables",
+      "conclusion": "The four families represent the two paper observables with ordered outcomes +1 and −1 at each qubit. Paper sites 1, 2 and 3 correspond to Lean sites 0, 1 and 2.",
+      "definitions": "Two unit vectors with zero Hermitian inner product form a basis in complex dimension two. Their respective projectors define the plus and minus eigenspaces.",
+      "dependencies": "The definition uses the conjugate inner product in Mathlib over Fin 2. The hypotheses describe the spectral form of Section 2, p. 3.",
+      "hypotheses": "The two forall conditions in admissible require isONB for the up and um family and separately for the dp and dm family at every site.",
+      "nonvacuity": "Ordinary orthonormal bases realize such projectors, and the source specifies a compatible collection at its attained GHZ value.",
+      "quantifiers": "For each of the three sites the target admits an arbitrary ordered basis for each of its two settings. Both basis families are allowed to vary independently.",
+      "scope_and_credit": "Cereceda specifies the local projective observable model on p. 3 and uses arbitrary choices of those observables in the conjecture after Eq. (15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vanishing amplitude yields probability zero. Multiplying a local outcome vector by a unit phase preserves the squared modulus.",
+      "clause": "joint-born-probability",
+      "conclusion": "The resulting real value is the probability for the three specified outcomes of the corresponding three measurements in the source.",
+      "definitions": "The sum of the conjugated product-vector coefficients times the state coefficients is the Born amplitude. Complex.normSq turns that amplitude into a real squared modulus.",
+      "dependencies": "This uses the Mathlib conjugation, finite sums and real norm square in CabelloMaximum.prob, corresponding to the local projectors and joint outcome rule on p. 3.",
+      "hypotheses": "For joint probabilities of the experiment, admissible supplies a unit state and orthonormal local eigenbases from which the chosen outcome vectors are taken.",
+      "nonvacuity": "The source reports admissible GHZ settings with positive P and positive Q. Both are evaluations of the same outcome-probability definition.",
+      "quantifiers": "The probability function accepts the three chosen local outcome vectors in site order and the same state used for the experiment.",
+      "scope_and_credit": "The notation spells out the pure-state Born rule for the joint probabilities used in Cereceda’s Eqs. (2)–(6) and their explanation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero difference describes P equal to Q. A difference above the conjectured positive bound automatically lies in the violating region.",
+      "clause": "success-P-minus-Q",
+      "conclusion": "The subtraction is P minus Q in that order, agreeing with the definition of the violation in Eq. (15).",
+      "definitions": "The up vectors select the +1 eigenvectors for the three U settings in P. The dm vectors select the −1 eigenvectors for the three D settings in Q.",
+      "dependencies": "CabelloMaximum.success uses the same CabelloMaximum.prob for both terms, with the first and second outcome vectors selected from the respective bases.",
+      "hypotheses": "Admissible supplies the normalization and ordered eigenbasis conditions. It also supplies the zero-event constraints and strictly positive Q for the intended use of success.",
+      "nonvacuity": "The reported GHZ parameters give P equal to 10/64 and Q equal to 1/64, producing a positive difference of 9/64.",
+      "quantifiers": "For each allowed state and chosen U and D eigenbases, success is the real difference of two joint probabilities.",
+      "scope_and_credit": "Eqs. (2) and (6) define P and Q. Eq. (15) gives the score for the conjecture, and the optimization compares that score with the quantum candidate value 9/64.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The requirement on Q excludes Q equal to zero, the Hardy boundary mentioned on p. 6. Quantum outcome probabilities are nonnegative by the squared-modulus definition.",
+      "clause": "three-zero-events-and-positive-Q",
+      "conclusion": "These four conjuncts, together with state normalization and basis conditions, are exactly the admissibility conditions for choosing an experiment in the target.",
+      "definitions": "The zero events use the plus eigenvector of D at just one site and the plus eigenvectors of U at the other sites. Q is the triple minus event for D.",
+      "dependencies": "The three zeros and positive event use CabelloMaximum.prob, with the ordered up, dp and dm eigenvectors supplied by the same admissible tuple.",
+      "hypotheses": "The first three probabilities equal zero individually, in the order of Eqs. (3), (4) and (5). The probability of the all-minus D event is strictly positive.",
+      "nonvacuity": "The source’s GHZ evaluation with Q equal to 1/64 and the three vanishing events supplies a feasible example of the constrained quantum experiment.",
+      "quantifiers": "All four probability constraints refer to the same state and the same six measurement settings used by both target conjuncts.",
+      "scope_and_credit": "The three joint zero events are Cereceda’s Eqs. (3)–(5) on p. 3, and the strict requirement on Q comes from his conjecture after Eq. (15) on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values with C at most zero already satisfy the positive proposed bound. Any counterexample to the bound has C positive, which is the violation regime in Eq. (15).",
+      "clause": "universal-upper-bound",
+      "conclusion": "The first conjunct asserts that C is at most 9/64. The weak comparison admits equality and is the upper half of the assertion that 9/64 is a maximum.",
+      "definitions": "The score is the real value CabelloMaximum.success, and its comparison constant is the real rational number 9/64.",
+      "dependencies": "The bound depends on admissible and success, which use the qubit bases and Born probabilities. The target imports Mathlib, and the separate disproof invokes the fixed upstream result.",
+      "hypotheses": "CabelloMaximum.admissible includes normalization, both local bases, the three zero events and strict positivity of Q. The clause varies the state beyond generalized GHZ states.",
+      "nonvacuity": "The domain contains the admissible GHZ instance reported in the source and the genuinely entangled admissible counterexample certified by TrureTuring.",
+      "quantifiers": "The first conjunct is universal over every unit pure state and every pair of local projective choices at each of the three sites that satisfy admissibility.",
+      "scope_and_credit": "Cereceda poses the full-domain bound after Eq. (15) and restates its entangled-state consequence in Section 4. The later TrureTuring theorem refutes the bound already on genuinely entangled pure states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The state is the t = 1 instance of Eq. (1). The candidate witness lies in the strict Q > 0 domain, as the paper reports Q = 1/64.",
+      "clause": "GHZ-attainment",
+      "conclusion": "The witness must give exact equality C = 9/64 in the maximally entangled GHZ form, providing attainment of the proposed upper bound.",
+      "definitions": "The state ghzState is the sum of the two local triple products divided by the real square root of two, coerced into the complex scalars.",
+      "dependencies": "The witness uses ghzState on Target lines 31–33 and repeats the earlier definitions of isONB, admissible and success, with Mathlib supplying the real square root.",
+      "hypotheses": "Each pair v k and w k is orthonormal, and the resulting GHZ state and measurements must satisfy the same admissible predicate used for the bound.",
+      "nonvacuity": "Comment 1 after Eq. (13) reports t = x = y = z = 1 and gamma equal to minus arccos(7/8), with P = 10/64 and Q = 1/64.",
+      "quantifiers": "The second conjunct existentially chooses local GHZ bases and all four measurement eigenvector families, producing a single admissible experiment attaining the value.",
+      "scope_and_credit": "The attainment evaluation is due to Cereceda on p. 4 and is retained in the conjecture after Eq. (15). The formal disproof needs only the universal upper bound conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "474f68ad9bf0678345eb320dd5111bd43728111f0017b4ab8dd860168e0dd867",
+  "repository": "lean4human/L4H-20261209-171919-1BFA-CerecedaThreeQubitCabelloMaximum",
+  "reviewer_operation": "site-review-dPp1V92a5qYqTO7pgr3H8UNqtjfl7P0234pPNxmUr6U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen manuscript and Lean target with Cereceda’s arXiv:1609.04763v2. Equation (1) and the local projectors specify the quantum experiment. Equations (2)–(6) fix the event probabilities, and Eq. (15) defines the score. The p. 6 conjecture imposes positive Q and claims both a full-domain upper bound and GHZ attainment. Target lines 14–28 encode the admissible experiment and its score, and lines 36–42 state those two obligations with the same hypotheses. The attainment evaluation is located on p. 4, and the opening of Section 4 identifies the same optimality conjecture for entangled three-qubit states. The supplied bilingual strings and the two language-specific KaTeX records agree with these definitions and obligations.",
+  "source_digest": "e14932eb4f1f22558c34f143815372ff6d9fb9bbe5d7a9899f9c6743d0069e65",
+  "target_id": "proposition"
+}
